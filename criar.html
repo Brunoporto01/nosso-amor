@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Crie sua surpresa | LoveStory</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">♡ LoveStory</a>
+        <a href="index.html" class="nav-button">Voltar</a>
+    </header>
+
+    <main class="pagina-criar">
+
+        <div class="titulo-criar">
+            <span class="tag">SEU AMOR, SUA HISTÓRIA</span>
+            <h1>Crie sua surpresa romântica</h1>
+            <p>Preencha as informações e eternize seus melhores momentos.</p>
+        </div>
+
+        <div class="editor">
+
+            <form id="formCasal" class="formulario">
+
+                <h2>💌 Personalize sua página</h2>
+
+                <div class="campo">
+                    <label for="nomes">Nome do casal</label>
+                    <input
+                        type="text"
+                        id="nomes"
+                        placeholder="Ex.: Ana e Pedro"
+                        maxlength="80"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="data">Início do relacionamento</label>
+                    <input type="date" id="data" required>
+                    <small>Vamos calcular há quanto tempo vocês estão juntos.</small>
+                </div>
+
+                <div class="campo">
+                    <label for="mensagem">Declaração de amor</label>
+                    <textarea
+                        id="mensagem"
+                        rows="6"
+                        maxlength="3000"
+                        placeholder="Escreva aqui tudo aquilo que seu coração deseja dizer..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="campo">
+                    <label for="musica">Música do casal</label>
+                    <input
+                        type="url"
+                        id="musica"
+                        placeholder="Cole o link da música no Spotify"
+                    >
+                    <small>Escolha uma música especial para vocês.</small>
+                </div>
+
+                <div class="campo">
+                    <label for="fotos">Fotos do casal</label>
+
+                    <div class="upload-area">
+                        <span>📸</span>
+                        <p>Selecione até 5 fotos</p>
+                        <input
+                            type="file"
+                            id="fotos"
+                            accept="image/jpeg,image/png,image/webp"
+                            multiple
+                        >
+                    </div>
+
+                    <div id="fotosPreview"></div>
+                </div>
+
+                <div class="campo">
+
+                    <label>Escolha seu tema</label>
+
+                    <div class="temas">
+
+                        <label class="tema">
+                            <input type="radio" name="tema" value="rose" checked>
+                            <div class="cor-tema rose">♡</div>
+                            <span>Rosé</span>
+                        </label>
+
+                        <label class="tema">
+                            <input type="radio" name="tema" value="noturno">
+                            <div class="cor-tema noturno">♡</div>
+                            <span>Noturno</span>
+                        </label>
+
+                        <label class="tema">
+                            <input type="radio" name="tema" value="vermelho">
+                            <div class="cor-tema vermelho">♡</div>
+                            <span>Paixão</span>
+                        </label>
+
+                        <label class="tema">
+                            <input type="radio" name="tema" value="dourado">
+                            <div class="cor-tema dourado">♡</div>
+                            <span>Elegante</span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="primary-button botao-criar">
+                    Criar minha página ♡
+                </button>
+
+                <small class="aviso">
+                    Ao publicar, sua página poderá ser acessada
+                    por qualquer pessoa que possuir o link.
+                </small>
+
+            </form>
+
+            <aside class="area-preview">
+
+                <h2>Prévia da sua página</h2>
+                <p>Veja como sua surpresa ficará.</p>
+
+                <div class="celular">
+
+                    <div class="tela-celular" id="preview">
+
+                        <div class="preview-coracao">♡</div>
+
+                        <h2 id="previewNomes">Nome do casal</h2>
+
+                        <div id="previewFoto" class="preview-foto">
+                            📷
+                            <p>Suas fotos aqui</p>
+                        </div>
+
+                        <div class="preview-musica" id="previewMusica">
+                            🎵 Nossa música
+                        </div>
+
+                        <p>Compartilhando a vida há</p>
+
+                        <div id="previewTempo">
+                            0 dias, 0 horas e 0 minutos
+                        </div>
+
+                        <div class="preview-mensagem" id="previewMensagem">
+                            Sua declaração de amor aparecerá aqui.
+                        </div>
+
+                        <span>Para sempre nós ♡</span>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>♡ LoveStory</p>
+        <p>Feito para eternizar grandes histórias.</p>
+    </footer>
+
+    <script src="criar.js"></script>
+
+</body>
+
+</html>
