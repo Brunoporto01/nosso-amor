@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="referrer" content="no-referrer">
+
+    <title>História criada! | LoveStory</title>
+
+    <link rel="stylesheet" href="sucesso.css">
+
+</head>
+
+<body>
+
+    <main class="cartao">
+
+        <div id="carregando">
+            Preparando sua história...
+        </div>
+
+        <div id="erro" hidden></div>
+
+        <div id="conteudo" hidden>
+
+            <div class="coracao">♥</div>
+
+            <h1>Sua história está pronta!</h1>
+
+            <p class="subtitulo">
+                O amor de vocês agora tem um cantinho
+                especial na internet.
+            </p>
+
+            <h2 id="nomesCasal"></h2>
+
+            <div class="qr-area">
+
+                <div id="qrcode"></div>
+
+                <p>Escaneie para acessar a história</p>
+
+            </div>
+
+            <div class="link-area">
+
+                <label for="linkHistoria">
+                    Seu link exclusivo
+                </label>
+
+                <input
+                    type="text"
+                    id="linkHistoria"
+                    readonly
+                >
+
+            </div>
+
+            <div class="botoes">
+
+                <button id="copiarLink" class="botao principal">
+                    Copiar link
+                </button>
+
+                <button id="baixarQR" class="botao secundario">
+                    Baixar QR Code
+                </button>
+
+                <button id="compartilhar" class="botao whatsapp">
+                    Compartilhar pelo WhatsApp
+                </button>
+
+                <a id="visualizar" class="botao secundario">
+                    Visualizar nossa história
+                </a>
+
+            </div>
+
+            <p id="aviso" role="status"></p>
+
+            <footer>
+
+                Feito com amor ♥
+
+                <a href="index.html">LoveStory</a>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script src="sucesso.js"></script>
+
+</body>
+
+</html>

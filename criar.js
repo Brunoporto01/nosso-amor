@@ -1,6 +1,7 @@
 
 // ==========================================
 // LOVESTORY - EDITOR DE PÁGINAS ROMÂNTICAS
+// VERSÃO ACADÊMICA
 // ==========================================
 
 // ELEMENTOS DO FORMULÁRIO
@@ -11,7 +12,9 @@ const nomes = document.getElementById("nomes");
 const data = document.getElementById("data");
 const mensagem = document.getElementById("mensagem");
 const musica = document.getElementById("musica");
-const fotos = document.getElementById("fotos");
+
+const contadorMensagem =
+    document.getElementById("contadorMensagem");
 
 // ELEMENTOS DA PRÉVIA
 
@@ -20,11 +23,7 @@ const previewNomes = document.getElementById("previewNomes");
 const previewMensagem = document.getElementById("previewMensagem");
 const previewTempo = document.getElementById("previewTempo");
 const previewMusica = document.getElementById("previewMusica");
-const previewFoto = document.getElementById("previewFoto");
-const fotosPreview = document.getElementById("fotosPreview");
 
-let fotosSelecionadas = [];
-let indiceFoto = 0;
 let temaSelecionado = "rose";
 
 // ==========================================
@@ -44,6 +43,9 @@ mensagem.addEventListener("input", () => {
         mensagem.value.trim() ||
         "Sua declaração de amor aparecerá aqui.";
 
+    contadorMensagem.textContent =
+        `${mensagem.value.length} / 300 caracteres`;
+
 });
 
 // ==========================================
@@ -58,9 +60,13 @@ function atualizarContador() {
             "0 dias, 0 horas, 0 minutos e 0 segundos";
 
         return;
+
     }
 
-    const inicio = new Date(data.value + "T00:00:00");
+    const inicio = new Date(
+        data.value + "T00:00:00"
+    );
+
     const agora = new Date();
 
     const diferenca = agora - inicio;
@@ -71,18 +77,19 @@ function atualizarContador() {
             "Nossa história está prestes a começar!";
 
         return;
+
     }
 
     const dias = Math.floor(
-        diferenca / (1000 * 60 * 60 * 24)
+        diferenca / 86400000
     );
 
     const horas = Math.floor(
-        (diferenca / (1000 * 60 * 60)) % 24
+        (diferenca / 3600000) % 24
     );
 
     const minutos = Math.floor(
-        (diferenca / (1000 * 60)) % 60
+        (diferenca / 60000) % 60
     );
 
     const segundos = Math.floor(
@@ -95,17 +102,28 @@ function atualizarContador() {
 
 }
 
-data.addEventListener("input", atualizarContador);
+data.addEventListener(
+    "input",
+    atualizarContador
+);
 
 setInterval(atualizarContador, 1000);
 
-// Impede a seleção de datas futuras
+// ==========================================
+// IMPEDIR DATAS FUTURAS
+// ==========================================
 
 const hoje = new Date();
 
 const ano = hoje.getFullYear();
-const mes = String(hoje.getMonth() + 1).padStart(2, "0");
-const dia = String(hoje.getDate()).padStart(2, "0");
+
+const mes = String(
+    hoje.getMonth() + 1
+).padStart(2, "0");
+
+const dia = String(
+    hoje.getDate()
+).padStart(2, "0");
 
 data.max = `${ano}-${mes}-${dia}`;
 
@@ -117,17 +135,19 @@ function obterMusicaSpotify(link) {
 
     try {
 
-        const url = new URL(link);
+        const url = new URL(link.trim());
 
         if (
             url.protocol !== "https:" ||
             url.hostname !== "open.spotify.com"
         ) {
+
             return null;
+
         }
 
         const resultado = url.pathname.match(
-            /\/track\/([a-zA-Z0-9]{22})\/?$/
+            /^\/(?:intl-[a-zA-Z-]+\/)?track\/([a-zA-Z0-9]{22})\/?$/
         );
 
         return resultado ? resultado[1] : null;
@@ -146,11 +166,13 @@ musica.addEventListener("input", () => {
 
     if (!link) {
 
-        previewMusica.textContent = "🎵 Nossa música";
+        previewMusica.textContent =
+            "🎵 Nossa música";
 
         musica.setCustomValidity("");
 
         return;
+
     }
 
     const id = obterMusicaSpotify(link);
@@ -174,137 +196,6 @@ musica.addEventListener("input", () => {
     }
 
 });
-
-// ==========================================
-// SELEÇÃO E PRÉVIA DAS FOTOS
-// ==========================================
-
-fotos.addEventListener("change", () => {
-
-    const arquivos = Array.from(fotos.files);
-
-    if (arquivos.length > 5) {
-
-        alert("Você pode selecionar até 5 fotos.");
-
-        fotos.value = "";
-
-        limparFotos();
-
-        return;
-    }
-
-    const tiposPermitidos = [
-        "image/jpeg",
-        "image/png",
-        "image/webp"
-    ];
-
-    for (const arquivo of arquivos) {
-
-        if (!tiposPermitidos.includes(arquivo.type)) {
-
-            alert("Selecione imagens JPG, PNG ou WEBP.");
-
-            fotos.value = "";
-
-            limparFotos();
-
-            return;
-        }
-
-        if (arquivo.size > 5 * 1024 * 1024) {
-
-            alert("Cada foto deve ter no máximo 5 MB.");
-
-            fotos.value = "";
-
-            limparFotos();
-
-            return;
-        }
-
-    }
-
-    limparFotos();
-
-    fotosSelecionadas = arquivos.map(arquivo => ({
-
-        arquivo: arquivo,
-
-        url: URL.createObjectURL(arquivo)
-
-    }));
-
-    fotosSelecionadas.forEach((foto, indice) => {
-
-        const imagem = document.createElement("img");
-
-        imagem.src = foto.url;
-        imagem.alt = `Foto ${indice + 1} do casal`;
-
-        fotosPreview.appendChild(imagem);
-
-    });
-
-    indiceFoto = 0;
-
-    mostrarFoto();
-
-});
-
-function limparFotos() {
-
-    fotosSelecionadas.forEach(foto => {
-
-        URL.revokeObjectURL(foto.url);
-
-    });
-
-    fotosSelecionadas = [];
-
-    indiceFoto = 0;
-
-    fotosPreview.replaceChildren();
-
-    previewFoto.textContent = "📷 Suas fotos aqui";
-
-}
-
-function mostrarFoto() {
-
-    if (fotosSelecionadas.length === 0) {
-
-        previewFoto.textContent = "📷 Suas fotos aqui";
-
-        return;
-
-    }
-
-    const imagem = document.createElement("img");
-
-    imagem.src = fotosSelecionadas[indiceFoto].url;
-
-    imagem.alt = `Foto ${indiceFoto + 1} do casal`;
-
-    previewFoto.replaceChildren(imagem);
-
-}
-
-// CARROSSEL AUTOMÁTICO
-
-setInterval(() => {
-
-    if (fotosSelecionadas.length > 1) {
-
-        indiceFoto =
-            (indiceFoto + 1) % fotosSelecionadas.length;
-
-        mostrarFoto();
-
-    }
-
-}, 3500);
 
 // ==========================================
 // TEMAS PERSONALIZADOS
@@ -334,30 +225,68 @@ const temas = {
 
 };
 
+function aplicarTema(tema) {
+
+    if (!Object.hasOwn(temas, tema)) return;
+
+    temaSelecionado = tema;
+
+    preview.style.background =
+        temas[tema].fundo;
+
+    preview.style.color =
+        temas[tema].texto;
+
+}
+
 document.querySelectorAll('input[name="tema"]')
     .forEach(opcao => {
 
         opcao.addEventListener("change", () => {
 
-            temaSelecionado = opcao.value;
-
-            preview.style.background =
-                temas[temaSelecionado].fundo;
-
-            preview.style.color =
-                temas[temaSelecionado].texto;
+            aplicarTema(opcao.value);
 
         });
 
     });
 
+const temaInicial = document.querySelector(
+    'input[name="tema"]:checked'
+);
+
+aplicarTema(
+    temaInicial ? temaInicial.value : "rose"
+);
+
 // ==========================================
-// ENVIO DO FORMULÁRIO
+// CODIFICAR INFORMAÇÕES DA HISTÓRIA
 // ==========================================
 
-form.addEventListener("submit", (evento) => {
+function codificarHistoria(historia) {
 
-    evento.preventDefault();
+    const json = JSON.stringify(historia);
+
+    const bytes = new TextEncoder().encode(json);
+
+    const binario = Array.from(
+        bytes,
+        byte => String.fromCharCode(byte)
+    ).join("");
+
+    return btoa(binario)
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_")
+        .replace(/=+$/, "");
+
+}
+
+// ==========================================
+// CRIAR HISTÓRIA SEM BACKEND
+// ==========================================
+
+form.addEventListener("submit", function (event) {
+
+    event.preventDefault();
 
     if (
         !nomes.value.trim() ||
@@ -365,34 +294,112 @@ form.addEventListener("submit", (evento) => {
         !mensagem.value.trim()
     ) {
 
-        alert("Preencha todos os campos obrigatórios.");
+        alert(
+            "Preencha todos os campos obrigatórios."
+        );
 
         return;
 
     }
 
-    const dadosCasal = {
+    if (data.value > data.max) {
+
+        alert(
+            "A data não pode estar no futuro."
+        );
+
+        return;
+
+    }
+
+    let idMusica = "";
+
+    if (musica.value.trim()) {
+
+        idMusica = obterMusicaSpotify(
+            musica.value.trim()
+        );
+
+        if (!idMusica) {
+
+            alert(
+                "Informe um link válido do Spotify."
+            );
+
+            return;
+
+        }
+
+    }
+
+    // Informações da história
+
+    const historia = {
 
         nomes: nomes.value.trim(),
 
-        data: data.value,
+        data_inicio: data.value,
 
         mensagem: mensagem.value.trim(),
 
-        musica: musica.value.trim(),
+        musica: idMusica,
 
-        tema: temaSelecionado,
-
-        quantidadeFotos: fotosSelecionadas.length
+        tema: temaSelecionado
 
     };
 
-    console.log("Dados do casal:", dadosCasal);
+    try {
 
-    alert(
-        "Sua página foi personalizada com sucesso! ♡\n\n" +
-        "A publicação será disponibilizada após " +
-        "a integração com o banco de dados."
-    );
+        const codigo = codificarHistoria(historia);
+
+        // Verificar o tamanho do link público
+
+        const linkPublico = new URL(
+            "casal.html",
+            window.location.href
+        );
+
+        linkPublico.hash = codigo;
+
+        if (linkPublico.href.length > 1800) {
+
+            alert(
+                "Sua história ficou muito longa. " +
+                "Reduza a mensagem para gerar o QR Code."
+            );
+
+            return;
+
+        }
+
+        // Redirecionar para a página de sucesso
+
+        const destino = new URL(
+            "sucesso.html",
+            window.location.href
+        );
+
+        destino.hash = codigo;
+
+        window.location.href = destino.href;
+
+    } catch (erro) {
+
+        console.error(erro);
+
+        alert(
+            "Não foi possível criar sua história."
+        );
+
+    }
 
 });
+
+// ==========================================
+// INICIALIZAÇÃO
+// ==========================================
+
+atualizarContador();
+
+contadorMensagem.textContent =
+    `${mensagem.value.length} / 300 caracteres`;

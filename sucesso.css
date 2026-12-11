@@ -1,0 +1,189 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    background: #fff0f4;
+    color: #38232d;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 15px;
+}
+
+.cartao {
+    background: white;
+    width: 100%;
+    max-width: 480px;
+    padding: 35px 25px;
+    border-radius: 25px;
+    box-shadow: 0 10px 40px #c94b7515;
+    text-align: center;
+}
+
+.coracao {
+    font-size: 55px;
+    color: #c94b75;
+    animation: pulsar 2s infinite;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: #a83259;
+    margin: 15px 0;
+}
+
+.subtitulo {
+    font-size: 14px;
+    color: #80636e;
+    line-height: 1.7;
+}
+
+h2 {
+    color: #c94b75;
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin: 25px 0 15px;
+    overflow-wrap: anywhere;
+}
+
+.qr-area {
+    margin: 20px 0;
+}
+
+#qrcode {
+    background: white;
+    display: inline-flex;
+    padding: 20px;
+    border: 1px solid #f2d4df;
+    border-radius: 16px;
+}
+
+#qrcode img,
+#qrcode canvas {
+    max-width: 100%;
+}
+
+.qr-area p {
+    color: #80636e;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.link-area {
+    text-align: left;
+    background: #fff0f4;
+    padding: 15px;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.link-area label {
+    display: block;
+    color: #a83259;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.link-area input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #efd1dc;
+    border-radius: 8px;
+    background: white;
+    color: #80636e;
+    font-size: 12px;
+}
+
+.botoes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.botao {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.botao:hover {
+    opacity: 0.85;
+}
+
+.botao:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.principal {
+    background: #c94b75;
+    color: white;
+    border: none;
+}
+
+.secundario {
+    background: white;
+    color: #c94b75;
+    border: 1px solid #c94b75;
+}
+
+.whatsapp {
+    background: #218c53;
+    color: white;
+    border: none;
+}
+
+#aviso {
+    font-size: 13px;
+    color: #a83259;
+    margin-top: 15px;
+}
+
+footer {
+    margin-top: 30px;
+    font-size: 12px;
+    color: #80636e;
+}
+
+footer a {
+    color: #c94b75;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+@keyframes pulsar {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .coracao {
+        animation: none;
+    }
+}
